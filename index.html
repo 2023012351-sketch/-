@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bae Eun Bin | Portfolio</title>
+  <meta name="description" content="Bae Eun Bin 개인 프로필/포트폴리오 랜딩 페이지" />
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --shadow: 0 10px 30px rgba(2,6,23,.08);
+      --radius: 18px;
+      --radius-lg: 26px;
+      --max: 1080px;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Arial, "Helvetica Neue", sans-serif;
+      color: var(--text);
+      background: linear-gradient(#f8fafc, #fff);
+    }
+    a{ color: inherit; text-decoration: none; }
+    img{ max-width: 100%; display: block; }
+
+    /* layout */
+    .container{
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header{
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,.75);
+      border-bottom: 1px solid rgba(226,232,240,.7);
+    }
+    .header-inner{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 190px;
+    }
+    .logo{
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: #0f172a;
+    }
+    .brand b{ font-size: 14px; letter-spacing: .2px; }
+    .brand small{ display:block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .nav{
+      display: none;
+      gap: 18px;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+    .nav a{
+      font-size: 14px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 12px;
+      transition: .2s ease;
+    }
+    .nav a:hover{ color: var(--text); background: rgba(15,23,42,.05); }
+
+    .header-cta{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* buttons */
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      transition: .2s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn.primary{
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .btn.primary:hover{ transform: translateY(-1px); box-shadow: var(--shadow); }
+    .btn.ghost{
+      background: #fff;
+      color: var(--text);
+    }
+    .btn.ghost:hover{ background: #f1f5f9; }
+
+    /* hero */
+    .hero{
+      padding: 44px 0 34px;
+    }
+    .hero-grid{
+      display: grid;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .chips{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip{
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(2,6,23,.04);
+    }
+
+    .hero h1{
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.14;
+      letter-spacing: -0.6px;
+    }
+    .hero h1 span{ color: var(--muted); font-weight: 800; }
+    .hero p{
+      margin: 14px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+      max-width: 58ch;
+    }
+
+    .hero-actions{
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .textlink{
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 10px 10px;
+      border-radius: 12px;
+      transition: .2s ease;
+    }
+    .textlink:hover{ color: var(--text); background: rgba(15,23,42,.05); }
+
+    .meta{
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* profile card */
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(226,232,240,.8);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(2,6,23,.05);
+    }
+    .profile{
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .avatar{
+      width: 64px;
+      height: 64px;
+      border-radius: 22px;
+      background: #e2e8f0;
+    }
+    .profile .name{
+      font-weight: 900;
+      font-size: 18px;
+      margin: 0;
+    }
+    .profile .role{
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .info-grid{
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .soft{
+      background: var(--soft);
+      border: 1px solid rgba(226,232,240,.7);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .soft b{ display:block; font-size: 13px; }
+    .soft p{ margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    .tags{
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag{
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 999px;
+    }
+
+    /* sections */
+    section{
+      padding: 34px 0;
+    }
+    .section-head{
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .section-head h2{
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.3px;
+    }
+    .section-head p{
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+      max-width: 60ch;
+    }
+
+    .grid-3{
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .item{
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(226,232,240,.8);
+      background: #fff;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(2,6,23,.04);
+      transition: .2s ease;
+    }
+    .item:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 18px 45px rgba(2,6,23,.08);
+    }
+    .item h3{
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+    .item p{
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .project-top{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .arrow{
+      color: #94a3b8;
+      font-weight: 900;
+      transition: .2s ease;
+    }
+    .item:hover .arrow{ color: var(--text); }
+
+    /* contact banner */
+    .cta{
+      background: #0f172a;
+      color: #fff;
+      border-radius: 28px;
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .cta h2{ margin: 0; font-size: 22px; letter-spacing: -0.3px; }
+    .cta p{ margin: 8px 0 0; color: rgba(255,255,255,.74); line-height: 1.7; }
+
+    .cta-actions{
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn.light{
+      background: #fff;
+      color: #0f172a;
+      border-color: #fff;
+    }
+    .btn.light:hover{ transform: translateY(-1px); box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+    .btn.dark-outline{
+      background: transparent;
+      border-color: rgba(255,255,255,.22);
+      color: #fff;
+    }
+    .btn.dark-outline:hover{ background: rgba(255,255,255,.08); }
+
+    footer{
+      padding: 26px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* responsive */
+    @media (min-width: 860px){
+      .nav{ display: flex; }
+      .hero{ padding: 64px 0 44px; }
+      .hero-grid{ grid-template-columns: 1.2fr .8fr; gap: 24px; }
+      .hero h1{ font-size: 48px; }
+      .info-grid{ grid-template-columns: 1fr; }
+      .grid-3{ grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      section{ padding: 44px 0; }
+      .cta{ padding: 28px; }
+    }
+
+    /* accessibility / motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ transition: none !important; scroll-behavior: auto !important; }
+      .btn.primary:hover, .item:hover{ transform: none; }
+    }
+    html{ scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="홈으로">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <b>Bae Eun Bin</b>
+          <small>BS Student · Polymer Engineering & Semiconductor</small>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#about">About</a>
+        <a href="#projects">Research</a>
+        <a href="#skills">Focus</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn ghost" href="#contact">연락하기</a>
+        <a class="btn primary" href="#projects">Research 보기</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="chips">
+            <span class="chip">Polymer Engineering</span>
+            <span class="chip">Semiconductor (Double Major)</span>
+            <span class="chip">Advanced Packaging · EUV · Sustainable Materials</span>
+          </div>
+
+          <h1>
+            고분자와 반도체를 연결해<br />
+            <span>소재-공정-성능을 한 번에 보는</span> 사람입니다.
+          </h1>
+
+          <p>
+            고분자공학 전공 기반으로 기능성 소재의 구조·특성·신뢰성을 공부하고,
+            반도체 복수전공을 통해 공정/소자 관점까지 확장하고 있습니다.
+            최근에는 고집적 패키징, EUV 리소그래피, 친환경 소재 전환 이슈를 중심으로 학습/프로젝트를 정리하고 있습니다.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">Research / Activities</a>
+            <a class="btn ghost" href="#about">더 알아보기</a>
+            <a class="textlink"
+               href="https://sites.google.com/view/sepic/home"
+               target="_blank"
+               rel="noopener"
+               title="SEpiC Lab Website">
+              Lab Website ↗ ↗
+            </a>
+          </div>
+
+          <div class="meta">
+            <span>🏫 Gyeongsang National University (GNU)</span>
+            <span>•</span>
+            <span>✉️ 2023012351@gnu.ac.kr</span>
+            <span>•</span>
+            <span>🔗 GitHub·LinkedIn는 필요 시 추가</span>
+          </div>
+        </div>
+
+        <aside class="card" aria-label="프로필 카드">
+          <div class="profile">
+            <div class="avatar" aria-hidden="true"></div>
+            <div>
+              <p class="name">Bae Eun Bin</p>
+              <p class="role">BS Student · Polymer Engineering · Semiconductor</p>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="soft">
+              <b>관심 분야</b>
+              <p>전자소재(Polymer) · Advanced Packaging · EUV 소재 · 지속가능 소재</p>
+            </div>
+            <div class="soft">
+              <b>연락</b>
+              <p>2023012351@gnu.ac.kr</p>
+            </div>
+          </div>
+
+          <div class="tags" aria-label="키워드">
+            <span class="tag">Polymer</span>
+            <span class="tag">Semiconductor</span>
+            <span class="tag">Packaging</span>
+            <span class="tag">Lithography</span>
+            <span class="tag">Sustainability</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-head">
+        <div>
+          <h2>About</h2>
+        </div>
+        <a class="textlink" href="#contact">연락하기 →</a>
+      </div>
+
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="item">
+          <h3>융합 관점 (소재 ↔ 공정)</h3>
+          <p>
+            고분자 구조/물성 이해를 바탕으로 반도체 공정 요구사항(열·습도·신뢰성, 패턴 형성)을 함께 고려해
+            “왜 이 소재가 공정에서 실패/성공하는지”를 설명하려고 합니다.
+          </p>
+        </div>
+        <div class="item">
+          <h3>재현성·문서화 중심</h3>
+          <p>
+            실험/분석 흐름을 템플릿으로 정리하고, 변수-결과를 구조화해 남깁니다.
+            결과보다 “과정의 추적 가능성(Traceability)”을 더 중요하게 둡니다.
+          </p>
+        </div>
+        <div class="item">
+          <h3>트렌드 기반 문제정의</h3>
+          <p>
+            고집적 패키징(Chiplet/3D), EUV 리소그래피, 친환경 소재 전환(PFAS-free) 같은 최근 이슈를 기준으로
+            배경조사 → 가설 → 검증 포인트를 빠르게 세우는 연습을 하고 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research / Activities -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <h2>Research / Activities</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <a class="item" href="#" aria-label="Advanced Packaging Polymer Dielectrics">
+          <div class="project-top">
+            <h3>Advanced Packaging용 저유전(LoK) 고분자 소재</h3><span class="arrow">↗</span>
+          </div>
+          <p>
+            2.5D/3D, HBM, Chiplet 등 고집적 패키징 트렌드에 맞춰
+            저유전율/저손실 고분자(절연·언더필·빌드업) 후보를 비교하고,
+            열팽창(CTE)·수분흡수·접착 신뢰성 관점의 평가 프레임을 구축했습니다.
+          </p>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">Low-k</span><span class="tag">HBM/Chiplet</span><span class="tag">Reliability</span>
+          </div>
+        </a>
+
+        <a class="item" href="#" aria-label="EUV Photoresist / Lithography Materials">
+          <div class="project-top">
+            <h3>EUV 리소그래피용 고분자/레지스트 메커니즘 정리</h3><span class="arrow">↗</span>
+          </div>
+          <p>
+            EUV 공정에서 레지스트의 감도-해상도-거칠기(LER) 트레이드오프를 문헌 기반으로 정리하고,
+            고분자 설계(분자량/분포, 보호기, PAG/첨가제)와 패턴 품질의 연결고리를
+            “변수-영향-측정지표”로 구조화했습니다.
+          </p>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">EUV</span><span class="tag">Photoresist</span><span class="tag">Patterning</span>
+          </div>
+        </a>
+
+        <a class="item" href="#" aria-label="Sustainable / PFAS-free Materials for Electronics">
+          <div class="project-top">
+            <h3>전자소재 친환경 전환: PFAS-free·재활용 가능 고분자</h3><span class="arrow">↗</span>
+          </div>
+          <p>
+            규제/공급망 이슈가 커지는 PFAS-free 요구에 맞춰,
+            전자/반도체 공정에서 사용되는 기능성 고분자의 대체 방향을 조사했습니다.
+            또한 재활용(chemical/mechanical) 가능성, 저탄소 공정성, 성능 유지 전략을
+            “산업 적용 관점”으로 요약했습니다.
+          </p>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">PFAS-free</span><span class="tag">Sustainability</span><span class="tag">Process</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Focus / Skills -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <h2>Focus</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="item">
+          <h3>Polymer Dielectrics & Encapsulation</h3>
+          <p>
+            고집적 패키징에서 핵심이 되는 저유전 절연재, 언더필/캡슐런트의
+            유전·열·습도·기계 신뢰성(CTE, 흡습, 크랙/박리)을 함께 보는 관점에 집중합니다.
+          </p>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">Low-loss</span><span class="tag">CTE</span><span class="tag">Moisture</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>Interface & Process Compatibility</h3>
+          <p>
+            소재 성능은 “계면”에서 무너진다고 생각합니다.
+            접착/표면에너지/프라이머/플라즈마 처리 등 계면 제어와
+            공정 호환성(세정·식각·열이력)을 연결해 설계하는 것을 목표로 합니다.
+          </p>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">Interface</span><span class="tag">Adhesion</span><span class="tag">Thin-film</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>Sustainable Materials for Electronics</h3>
+          <p>
+            PFAS-free, 재활용 가능(해체/재가공) 소재, 저탄소 제조 같은 전환 흐름 속에서
+            “성능을 유지하면서도 규제/공급망 리스크를 줄이는” 소재 전략에 관심이 있습니다.
+          </p>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">PFAS-free</span><span class="tag">Recyclable</span><span class="tag">Low-carbon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="cta">
+        <h2>Contact</h2>
+        <p>연구/프로젝트 관련 문의는 이메일로 연락 주세요.</p>
+        <div class="cta-actions">
+          <a class="btn light" href="mailto:2023012351@gnu.ac.kr">이메일 보내기</a>
+          <a class="btn dark-outline" href="#" target="_blank" rel="noopener">CV/Resume ↗</a>
+          <a class="btn dark-outline" href="#" target="_blank" rel="noopener">GitHub/LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Bae Eun Bin. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    // 연도 자동 표시(원하면 삭제 가능)
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
